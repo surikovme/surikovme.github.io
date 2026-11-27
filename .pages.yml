@@ -1,0 +1,108 @@
+
+media:
+  input: public/shared
+  output: /shared
+  rename: safe
+  categories:
+    - image
+
+content:
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.md
+    fields:
+      - name: title
+        label: Name
+        type: string
+        required: true
+      - name: photo
+        label: Profile image
+        type: image
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: portfolio
+    label: Portfolio
+    type: collection
+    path: content/pages/portfolio
+    filename: "{locale}.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: locale
+        label: Language
+        type: select
+        options:
+          values:
+            - en
+            - ru
+      - name: description
+        label: Description
+        type: text
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: cv
+    label: CV
+    type: collection
+    path: content/pages/cv
+    filename: "{locale}.md"
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: locale
+        label: Language
+        type: select
+        options:
+          values:
+            - en
+            - ru
+      - name: pdf
+        label: CV PDF
+        type: file
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: cases
+    label: Portfolio cases
+    type: collection
+    path: content/cases
+    subfolders: true
+    operations:
+      create: false
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: locale
+        label: Language
+        type: select
+        options:
+          values:
+            - en
+            - ru
+      - name: translationKey
+        label: Translation key
+        type: string
+      - name: description
+        label: Description
+        type: text
+      - name: cover
+        label: Cover image
+        type: image
+      - name: body
+        label: Content
+        type: rich-text
+
+settings:
+  content:
+    merge: true
