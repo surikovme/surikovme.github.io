@@ -2,7 +2,7 @@
 media:
   input: public/shared
   output: /shared
-  rename: safe
+  rename: random
   categories:
     - image
 
